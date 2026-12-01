@@ -6,6 +6,15 @@
     <description>LarpLess for macOS updates. Written by larpless/scripts/appcast.mjs; don't edit by hand.</description>
     <language>en</language>
     <item>
+      <title>LarpLess 0.3.0</title>
+      <pubDate>Sun, 29 Nov 2026 17:34:43 GMT</pubDate>
+      <sparkle:version>0.3.0</sparkle:version>
+      <sparkle:shortVersionString>0.3.0</sparkle:shortVersionString>
+      <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+      <sparkle:fullReleaseNotesLink>https://github.com/AlperErg/larpless/releases/tag/v0.3.0</sparkle:fullReleaseNotesLink>
+      <enclosure url="https://github.com/AlperErg/larpless/releases/download/v0.3.0/LarpLess-0.3.0.dmg" length="48869559" type="application/octet-stream" sparkle:edSignature="6TV5OEs6qcdDzhG0GhWY0YeVxI1NmIqAdG3gv+sjl/ZhCw0soSkFht07rok7sAvXn+7c7lAHw1s+duVG4sxwCw=="/>
+    </item>
+    <item>
       <title>LarpLess 0.2.1</title>
       <pubDate>Fri, 20 Nov 2026 15:35:25 GMT</pubDate>
       <sparkle:version>0.2.1</sparkle:version>
