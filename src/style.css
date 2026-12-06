@@ -379,7 +379,7 @@ h1 .mascot {
 
 .ipad {
   /* Fit the frame to the viewport: the whole demo on the first screen. */
-  width: min(100%, calc((100dvh - 19rem) * 16 / 9));
+  width: min(100%, calc((100dvh - 22rem) * 16 / 9));
   max-width: 64rem;
   height: auto;
   margin: 0 auto;
@@ -545,7 +545,7 @@ h1 .mascot {
   }
 
   .ipad {
-    width: min(100%, calc((100dvh - 12rem) * 16 / 9));
+    width: min(100%, calc((100dvh - 15rem) * 16 / 9));
   }
 }
 
@@ -734,7 +734,8 @@ h1 .mascot {
 }
 
 .lede,
-.poster-action {
+.poster-action,
+.seen {
   opacity: 0;
   animation: rise 800ms var(--ease) 420ms both;
 }
@@ -1422,6 +1423,12 @@ figure img {
   z-index: 2;
 }
 
+/* Each step keeps its reveal transform, so a later step would paint over an earlier step's card. */
+.steps > li:has(.model:hover, .model:focus-within, .model.open) {
+  position: relative;
+  z-index: 1;
+}
+
 .how-more {
   margin: -16px 0 32px;
 }
@@ -1609,6 +1616,16 @@ code {
   background: var(--paper);
   color: var(--paper-ink);
   border-color: var(--paper);
+}
+
+/* Phones: the four states as a 2×2 block, so none wraps onto a row of its own. */
+@media (max-width: 480px) {
+  .chips {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: min(100%, 22rem);
+    margin-inline: auto;
+  }
 }
 
 /* Tour: a progress line fills inside the active chip; when it finishes, the next state shows. */
@@ -1938,8 +1955,9 @@ figure.reveal.in img {
     min-height: 44px;
   }
 
-  /* The 44px rows carry their own spacing, so the footer links drop the row gap. */
-  .colophon nav {
+  /* The 44px rows carry their own spacing, so the footer links and the score legend drop the row gap. */
+  .colophon nav,
+  #score .legend {
     row-gap: 0;
   }
 
@@ -1978,6 +1996,7 @@ figure.reveal.in img {
   h1 span,
   .lede,
   .poster-action,
+  .seen,
   .rule,
   .seg,
   .summary.in .seg,
@@ -2103,6 +2122,84 @@ a.soon:focus-visible {
 /* Outside links nudge toward the corner their icon points at. */
 .ghost:hover .ext {
   transform: translate(1.5px, -1.5px);
+}
+
+/* "As seen on": the logos sit in grey until hovered. */
+.seen {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 6px 22px;
+  margin-top: 26px;
+  animation-delay: 560ms;
+}
+
+.seen-label {
+  margin: 0;
+  color: var(--faint);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.seen-logos {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px 18px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.seen-logos a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 6px;
+  border-radius: 8px;
+  color: var(--ink);
+  filter: grayscale(1);
+  opacity: 0.55;
+  transition: filter 220ms ease, opacity 220ms ease;
+}
+
+.seen-logos a:hover,
+.seen-logos a:focus-visible {
+  filter: none;
+  opacity: 1;
+}
+
+.seen-logos svg,
+.seen-logos img {
+  display: block;
+  width: auto;
+  height: 22px;
+}
+
+.seen-logos img {
+  height: 38px;
+}
+
+.seen-hn text {
+  font-family: var(--sans);
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.seen-ducss text {
+  font-family: var(--mono);
+  font-size: 20px;
+  font-weight: 700;
+}
+
+@media (hover: none) {
+  .seen-logos a {
+    opacity: 0.75;
+  }
 }
 
 /* Download section */
@@ -2572,6 +2669,24 @@ a.soon[href="#download"]:hover .arrow {
   to {
     opacity: 1;
     transform: none;
+  }
+}
+
+/* The narrowest phones: brand, GitHub and Menu only fit with GitHub as its mark alone. */
+@media (max-width: 359px) {
+  .top .gh {
+    justify-content: center;
+    width: 44px;
+    padding: 0;
+  }
+
+  .top .gh span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
   }
 }
 

@@ -637,7 +637,11 @@ function bindModels() {
     }
   });
   for (const model of models) model.addEventListener('pointerleave', () => model.classList.remove('closed'));
-  window.addEventListener('resize', () => models.forEach((model) => model.classList.contains('open') && place(model)));
+  // A closed card still takes up layout, so it is kept on screen too: unplaced, it widens a phone's page.
+  const placeAll = () => models.forEach(place);
+  placeAll();
+  void document.fonts.ready.then(placeAll);
+  window.addEventListener('resize', placeAll);
 }
 
 paintHeat();
