@@ -1,0 +1,3 @@
+# A permanent redirect, as on Netlify; without this rule Cloudflare's own
+# html_handling still sends /index.html to /, but with a 307.
+/index.html / 301
