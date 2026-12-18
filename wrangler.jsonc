@@ -8,6 +8,9 @@
   "name": "larpless-site",
   "main": "worker/index.js",
   "compatibility_date": "2026-12-18",
+  // The apex is the Worker's custom domain. www.larpless.app isn't: it has a placeholder
+  // DNS record and a zone redirect rule that sends it to https://larpless.app with the path.
+  "routes": [{ "pattern": "larpless.app", "custom_domain": true }],
   "assets": {
     "directory": "./dist",
     "binding": "ASSETS",
