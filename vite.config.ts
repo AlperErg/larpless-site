@@ -62,11 +62,21 @@ const ORIGIN_TOKEN = '__SITE_ORIGIN__';
 
 /**
  * Share crawlers ignore a relative og:image, and a canonical URL has to be absolute.
- * Netlify sets URL to the primary site origin at build time. SITE_URL overrides it
- * when the public domain is different from that URL.
+ * SITE_URL (https://larpless.app, a build variable in Workers Builds) gives that origin,
+ * preview builds included, so a preview never claims to be the canonical page. Without it
+ * a local build leaves those tags out; on Workers Builds (WORKERS_CI) it fails the build
+ * instead of publishing pages without them.
  */
 function siteOrigin(): string | undefined {
-  const raw = (process.env.SITE_URL || process.env.URL)?.trim().replace(/\/$/, '');
+  const raw = process.env.SITE_URL?.trim().replace(/\/$/, '');
+  const origin = parseOrigin(raw);
+  if (!origin && process.env.WORKERS_CI) {
+    throw new Error(`seo: SITE_URL must be the site's https origin on Workers Builds, got ${JSON.stringify(raw ?? '')}`);
+  }
+  return origin;
+}
+
+function parseOrigin(raw: string | undefined): string | undefined {
   if (!raw) return undefined;
   try {
     const url = new URL(raw);
@@ -223,7 +233,7 @@ async function renderLegal(file: string): Promise<string> {
 /**
  * /guide/, /privacy/ and /terms/ are GUIDE.md, PRIVACY.md and TERMS.md from the app repository, rendered at build
  * time (and on every request in dev), so the site never holds a second, drifting copy of them. A change to them on
- * the app repository's main branch triggers a Netlify build through its site-docs workflow.
+ * the app repository's main branch triggers a Cloudflare build through its site-docs workflow.
  */
 function legal(): Plugin {
   return {
